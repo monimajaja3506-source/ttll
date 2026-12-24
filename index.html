@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>拖拖拉拉統計所</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="統計所"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:linear-gradient(135deg,#d9d2fb,#d7ecfb 50%,#fbdcec);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#2b2f55}
+#f{border:0;position:fixed;inset:env(safe-area-inset-top) 0 0 0;width:100%;height:calc(100% - env(safe-area-inset-top));visibility:hidden}
+#s{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:rgba(255,255,255,.82);border-radius:22px;padding:30px 34px;max-width:440px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(60,60,130,.18)}
+.card img{width:76px;border-radius:18px}.card h1{font-size:22px;margin:12px 0 4px}#msg{font-size:16px;line-height:1.6;white-space:pre-wrap}
+#bar{height:8px;border-radius:9px;background:#e4e3f7;margin:16px 0 6px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6b5df0,#e0509e);transition:width .25s}
+#btns button{font:600 16px inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 20px;margin:12px 6px 0;background:#5b5bd6;color:#fff}#btns button.alt{background:#e7e6f8;color:#3d3db6}
+</style></head><body>
+<div id="s"><div class="card"><img src="icon.png" alt=""><h1>拖拖拉拉統計所</h1><div id="msg">啟動中…</div><div id="bar"><i></i></div><div id="btns"></div></div></div>
+<iframe id="f" title="拖拖拉拉統計所"></iframe><script type="module" src="main.js"></script></body></html>

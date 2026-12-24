@@ -1,0 +1,1 @@
+{"name": "拖拖拉拉統計所", "short_name": "統計所", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#e6e2fb", "theme_color": "#e6e2fb", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
