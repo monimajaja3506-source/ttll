@@ -1,0 +1,7 @@
+rdbwdensity             Bandwidth Selection for Manipulation Testing
+rddensity               Manipulation Testing Using Local Polynomial
+                        Density Estimation
+rddensity-package       rddensity: Manipulation Testing Based on
+                        Density Discontinuity
+rddensity_senate        RD Senate Data
+rdplotdensity           Density Plotting for Manipulation Testing

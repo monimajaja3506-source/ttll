@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>風格範例：玻璃感</title>
+<style>
+:root{
+  --ink:#1b2340; --muted:#5d6785; --line:rgba(255,255,255,.65);
+  --glass:rgba(255,255,255,.48); --glass-strong:rgba(255,255,255,.72);
+  --accent:#5b5bd6; --accent2:#2aa7a0; --shadow:0 8px 32px rgba(40,50,120,.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);font-size:14px;
+  background:#e9ecf8;position:relative}
+/* 背景色塊 */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.75;z-index:0}
+.b1{width:520px;height:520px;background:#b8b5ff;top:-140px;left:-80px}
+.b2{width:460px;height:460px;background:#8fe3d6;bottom:-160px;left:30%}
+.b3{width:420px;height:420px;background:#ffc6dd;top:10%;right:-120px}
+.b4{width:300px;height:300px;background:#bfe0ff;top:40%;left:18%}
+.app{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+/* 頂列 */
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6c6cf0,#38b9b0);display:flex;align-items:center;justify-content:center;color:#fff}
+.brand{font-size:17px;font-weight:700;letter-spacing:.5px;margin-right:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);
+  color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.85);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#6262e0,#4848c4);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(91,91,214,.35)}
+.btn svg{width:15px;height:15px}
+.field{display:flex;flex-direction:column;gap:2px}
+.field label{font-size:11px;color:var(--muted);padding-left:6px}
+.sel{appearance:none;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235d6785' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border-radius:10px;padding:6px 30px 6px 10px;font-size:13px;font-family:inherit;color:var(--ink);min-width:190px}
+.sp{flex:1}
+/* 資料清理提醒（收合） */
+.checks{display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:12px;background:rgba(255,236,200,.55);border:1px solid rgba(255,220,160,.8);
+  backdrop-filter:blur(14px);font-size:13px;color:#7a4c00;cursor:pointer}
+.checks .pill{background:#f3a73b;color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.checks .more{margin-left:auto;color:#9a6a1a}
+/* 四欄 */
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(180px,15%) minmax(190px,16%) minmax(220px,19%) 1fr;gap:10px}
+.col{padding:12px;overflow:auto}
+.ct{font-weight:700;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ct svg{width:16px;height:16px;color:var(--accent)}
+.search{width:100%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;font-size:12px;margin-bottom:8px;font-family:inherit}
+.item{display:flex;align-items:center;gap:6px;padding:5px 8px;margin:0 0 4px;border-radius:9px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);font-size:12.5px;cursor:grab}
+.item:hover{background:rgba(255,255,255,.9)}
+.tag{flex:none;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 5px;line-height:17px}
+.t-c{background:#d8f3ef;color:#13756d}.t-k{background:#ffe8cc;color:#9a5a00}.t-m{background:#e6e3ff;color:#4b45b8}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:2px 0 8px}
+.drop{border:1.5px dashed rgba(91,91,214,.35);border-radius:12px;padding:8px;margin-bottom:10px;background:rgba(255,255,255,.35)}
+.drop .h{font-size:12.5px;font-weight:700;margin-bottom:4px;color:#3d3d9e}
+.drop .empty{font-size:12px;color:var(--muted);padding:4px}
+.comp{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:8px 10px;margin-top:8px}
+.comp b{font-size:13px}.comp .a{font-size:12px;color:#13756d;font-weight:700}.comp .s{font-size:11.5px;color:var(--muted)}
+.mk{width:100%;margin-top:6px;justify-content:center}
+.opt{border-top:1px solid rgba(255,255,255,.8);margin-top:8px;padding-top:8px;font-size:12.5px}
+.opt label{display:flex;gap:6px;align-items:center;margin:4px 0}
+/* 結果 */
+.res{background:var(--glass-strong);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.rh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.9)}
+.paper{flex:1;overflow:auto;margin:10px;background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 2px 10px rgba(40,50,120,.06)}
+.apa{font-family:"Times New Roman","PMingLiU","新細明體",serif;margin-bottom:26px}
+.apa .no{font-weight:700;font-size:15px}.apa .ti{font-size:15px;margin-bottom:4px}
+table{border-collapse:collapse;font-size:14px}
+th,td{padding:3px 10px;text-align:center;white-space:nowrap}
+.btn,.ct,.legend{white-space:nowrap}.rh{flex-wrap:wrap}.paper{overflow-x:auto}
+td.l{text-align:left}
+.t1{border-top:1.5px solid #000}.hb{border-bottom:1px solid #000}.t3{border-bottom:1.5px solid #000}
+.note{font-size:13px;margin-top:4px;line-height:1.55}
+.badge{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div class="app">
+  <div class="top glass">
+    <div class="logo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></div>
+    <span class="brand">量化分析工具</span>
+    <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6M9 14l3-3 3 3"/></svg>讀取資料</button>
+    <div class="field"><label>分析方法</label>
+      <select class="sel">
+        <optgroup label="描述統計"><option>樣本背景統計</option><option>敘述統計</option></optgroup>
+        <optgroup label="量表與因素"><option>量表分析（信效度、鑑別度）</option><option>探索性因素分析</option><option>驗證性因素分析（CFA）</option></optgroup>
+        <optgroup label="差異檢定"><option>獨立樣本 t 檢定</option><option>成對樣本 t 檢定</option><option>單因子變異數分析</option><option>卡方檢定</option></optgroup>
+        <optgroup label="相關與迴歸"><option>相關分析</option><option selected>線性迴歸</option><option>邏輯斯迴歸</option><option>序位邏輯斯迴歸</option></optgroup>
+        <optgroup label="中介與調節"><option>中介效果</option><option>調節效果</option></optgroup>
+        <optgroup label="進階模型"><option>結構方程模型（SEM）</option><option>多層次線性模型（HLM）</option><option>多層次邏輯斯迴歸</option></optgroup>
+      </select></div>
+    <div class="field"><label>加權</label><select class="sel"><option>wr4 加權權數</option></select></div>
+    <span class="sp"></span>
+    <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 4v4H8V4"/></svg>儲存專案</button>
+    <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19l2.757-7.351A1 1 0 0 1 8.693 11H21a1 1 0 0 1 .986 1.164l-.996 5.211A2 2 0 0 1 19.026 19H5z"/><path d="M5 19a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v2"/></svg>開啟專案</button>
+  </div>
+
+  <div class="checks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.363 3.591L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z"/></svg>
+    資料清理提醒<span class="pill">10</span><span style="color:#9a6a1a">tscs2024q1.sav：1,198 位受訪者、144 個變項</span><span class="more">展開 ▾</span></div>
+
+  <div class="cols">
+    <div class="col glass">
+      <div class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/></svg>全部題目</div>
+      <input class="search" placeholder="搜尋變項名稱或標籤">
+      <div class="legend"><span class="tag t-c">連</span>連續 <span class="tag t-k">類</span>類別 <span class="tag t-m">合</span>合併</div>
+      <div class="item"><span class="tag t-m">合</span>AI能力</div>
+      <div class="item"><span class="tag t-c">連</span>d1a 您有足夠的能力…</div>
+      <div class="item"><span class="tag t-c">連</span>d1b 您能充分利用…</div>
+      <div class="item"><span class="tag t-c">連</span>d1c 使用AI對您…</div>
+      <div class="item"><span class="tag t-k">類</span>gender 性別</div>
+      <div class="item"><span class="tag t-k">類</span>edugp2 教育程度</div>
+      <div class="item"><span class="tag t-c">連</span>政治興趣</div>
+      <div class="item"><span class="tag t-k">類</span>stage 社會階層</div>
+    </div>
+
+    <div class="col glass">
+      <div class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-8 4l8 4l8-4l-8-4M4 12l8 4l8-4M4 16l8 4l8-4"/></svg>合併變項</div>
+      <input class="search" placeholder="新變項名稱，例如：AI能力">
+      <div class="drop"><div class="empty">把要平均的題目拖到這裡</div></div>
+      <button class="btn primary mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>建立合併變項</button>
+      <div class="comp"><b>AI能力</b> <span class="a">α = .899</span><div class="s">d1a、d1b、d1c、d1d</div></div>
+      <div class="comp"><b>可信賴</b> <span class="a" style="color:#b0451c">α = .679</span><div class="s">d1e、d1f、d1g</div></div>
+    </div>
+
+    <div class="col glass">
+      <div class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6"/></svg>變項角色</div>
+      <div class="drop"><div class="h">依變項</div><div class="item"><span class="tag t-c">連</span>Y_AI放心程度</div></div>
+      <div class="drop"><div class="h">控制變項</div><div class="item"><span class="tag t-k">類</span>gender 性別</div><div class="item"><span class="tag t-k">類</span>edugp2 教育程度</div></div>
+      <div class="drop"><div class="h">自變項</div><div class="item"><span class="tag t-m">合</span>AI能力</div></div>
+      <div class="drop"><div class="h">叢集變項（選填）</div><div class="empty">例如縣市、學校</div></div>
+      <div class="opt"><b style="font-size:12.5px">類別變項與參照組</b>
+        <label>性別：參照組 女</label><label>教育程度：參照組 大學以下</label></div>
+    </div>
+
+    <div class="col glass res">
+      <div class="rh"><div class="ct" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8l4-16l3 8h4"/></svg>即時結果</div>
+        <span class="sp"></span>
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>加入報告</button>
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5M12 4v12"/></svg>下載目前表格</button>
+        <button class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 17h6M9 13h6"/></svg>下載報告（Word）</button>
+      </div>
+      <div class="paper">
+        <div class="apa"><div class="no">表 1</div><div class="ti">迴歸分析模型</div>
+          <table>
+            <tr class="t1"><th class="l" style="text-align:left">變項</th><th colspan="2">模型一</th><th colspan="2">模型二</th></tr>
+            <tr class="hb"><th></th><th><i>B</i></th><th><i>SE</i></th><th><i>B</i></th><th><i>SE</i></th></tr>
+            <tr><td class="l">AI能力</td><td></td><td></td><td>0.574***</td><td>0.052</td></tr>
+            <tr><td class="l">性別（女=0）</td><td>0.041</td><td>0.140</td><td>-0.015</td><td>0.138</td></tr>
+            <tr class="hb"><td class="l">教育程度（大學以下=0）</td><td>0.552***</td><td>0.116</td><td>0.381***</td><td>0.115</td></tr>
+            <tr><td class="l">常數項</td><td>3.224***</td><td>0.077</td><td>3.299***</td><td>0.075</td></tr>
+            <tr><td class="l"><i>N</i></td><td colspan="2">1198</td><td colspan="2">1198</td></tr>
+            <tr class="t3"><td class="l"><i>R</i>²</td><td colspan="2">.018</td><td colspan="2">.108</td></tr>
+          </table>
+          <div class="note">註：表中數值為未標準化迴歸係數（<i>B</i>）、標準誤（<i>SE</i>）。<br>　　*<i>p</i> &lt; .05. **<i>p</i> &lt; .01. ***<i>p</i> &lt; .001.<br>資料來源：作者自行整理。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

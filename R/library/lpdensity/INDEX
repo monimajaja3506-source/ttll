@@ -1,0 +1,26 @@
+coef.lpbwdensity        Coef Method for Local Polynomial Density
+                        Bandwidth Selection
+coef.lpdensity          Coef Method for Local Polynomial Density
+                        Estimation and Inference
+confint.lpdensity       Confint Method for Local Polynomial Density
+                        Estimation and Inference
+lpbwdensity             Data-driven Bandwidth Selection for Local
+                        Polynomial Density Estimators
+lpdensity               Local Polynomial Density Estimation and
+                        Inference
+lpdensity-package       lpdensity: Local Polynomial Density Estimation
+                        and Inference
+lpdensity.plot          Plot Method for Local Polynomial Density
+                        Estimation and Inference
+plot.lpdensity          Plot Method for Local Polynomial Density
+                        Estimation and Inference
+print.lpbwdensity       Print Method for Local Polynomial Density
+                        Bandwidth Selection
+print.lpdensity         Print Method for Local Polynomial Density
+                        Estimation and Inference
+summary.lpbwdensity     Summary Method for Local Polynomial Density
+                        Bandwidth Selection
+summary.lpdensity       Summary Method for Local Polynomial Density
+                        Estimation and Inference
+vcov.lpdensity          Vcov Method for Local Polynomial Density
+                        Estimation and Inference
